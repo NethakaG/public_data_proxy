@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: Public Data Proxy
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200": { description: OK }
+  /data:
+    get:
+      summary: Cached public data (≈30s)
+      responses:
+        "200":
+          description: JSON payload
+          content:
+            application/json:
+              schema: { type: object }

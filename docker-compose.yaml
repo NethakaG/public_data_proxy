@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  wso2apim:
+    image: wso2/wso2am:4.3.0
+    container_name: wso2apim
+    ports:
+      - "9443:9443" # Publisher/Dev Portal
+      - "8243:8243" # HTTPS Gateway
+    networks: [wso2net]
+
+  proxy-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: proxy-app
+    environment:
+      - UPSTREAM_URL=https://api.open-meteo.com/v1/forecast?latitude=6.93&longitude=79.85&hourly=temperature_2m&timezone=Asia/Colombo
+      - CACHE_TTL=30
+      - PRETTY_JSON=1
+    ports:
+      - "8000:8000"
+    networks: [wso2net]
+
+networks:
+  wso2net: { driver: bridge }
